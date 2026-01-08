@@ -1,0 +1,9 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Tooling (if you add it later)
+node_modules/
+dist/
+*.log
