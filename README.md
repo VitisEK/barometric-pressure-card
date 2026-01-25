@@ -1,3 +1,10 @@
+[![](https://img.shields.io/github/release/VitisEK/barometric-pressure-card/all.svg?style=for-the-badge)](https://github.com/VitisEK/barometric-pressure-card/releases)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![](https://img.shields.io/github/license/VitisEK/barometric-pressure-card?style=for-the-badge)](LICENSE)
+[![](https://img.shields.io/badge/MAINTAINER-%40VitisEK-red?style=for-the-badge)](https://github.com/VitisEK)
+[![](https://img.shields.io/badge/GitHub%20Sponsors-SUPPORT-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/VitisEK)
+[![](https://img.shields.io/badge/COMMUNITY-FORUM-success?style=for-the-badge)](https://community.home-assistant.io)
+
 # Barometric Pressure Card (Home Assistant)
 
 A Lovelace custom card that displays **barometric pressure** with an optional **dual-scale gauge (hPa + inHg)**, **trend**, **low/normal/high bands**, and a simple **forecast** (Zambretti-inspired). Includes **i18n (EN/CZ)** and a built-in **GUI editor**.
