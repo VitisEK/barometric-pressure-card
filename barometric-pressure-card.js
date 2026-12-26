@@ -105,12 +105,38 @@ const I18N = {
     ed_threshold_unit: 'Threshold units (LOW/HIGH)',
     ed_threshold_hint: 'Enter either hPa OR inHg; the other is derived.',
     ed_dual_sync: 'Sync inHg with hPa in dual mode',
+  },
+  de: {
+    card_title: 'Luftdruck',
+    current: 'Aktuell',
+    trend_rising: 'steigend', trend_falling: 'fallend', trend_steady: 'gleichbleibend',
+    level_low: 'niedrig', level_normal: 'normal', level_high: 'hoch',
+    thresholds: (lo,hi)=>`Schwellen: ${lo}/${hi} hPa (MSL)`,
+    entity_missing: (id)=>`Entität "${id}" nicht gefunden`,
+    // forecast
+    fc_storm: 'stürmisch / Dauerregen',
+    fc_improving_after_front: 'Besserung nach der Front',
+    fc_rain_likely: 'Regen wahrscheinlich',
+    fc_showers_improving: 'Schauer, Besserung',
+    fc_variable: 'veränderlich',
+    fc_improving: 'Besserung, wechselhaft',
+    fc_worsening_showers: 'Verschlechterung, Schauer',
+    fc_fine_sunny: 'schön / sonnig',
+    fc_slight_worsening: 'leichte Verschlechterung',
+    fc_rather_fine: 'überwiegend schön',
+    fc_still_fine: 'weiterhin schön',
+    fc_clear_stable: 'klar / beständig',
+    // editor
+    ed_lang: 'Sprache',
+    ed_threshold_unit: 'Einheit der Schwellen (LOW/HIGH)',
+    ed_threshold_hint: 'Gib entweder hPa ODER inHg ein; der andere Wert wird berechnet.',
+    ed_dual_sync: 'inHg im Dual-Modus mit hPa abgleichen',
   }
 };
 function resolveLang(hass, config) {
-  const want = (config?.lang || hass?.locale?.language || hass?.language || (typeof navigator!=='undefined'&&navigator.language) || 'en')
+  const want = ((config?.lang !== 'auto' && config?.lang) || hass?.locale?.language || hass?.language || (typeof navigator!=='undefined'&&navigator.language) || 'en')
     .toString().toLowerCase();
-  const key = want.startsWith('cs') ? 'cs' : want.startsWith('en') ? 'en' : 'en';
+  const key = want.startsWith('cs') ? 'cs' : want.startsWith('de') ? 'de' : 'en';
   return I18N[key];
 }
 
@@ -591,6 +617,7 @@ class BarometricPressureCardEditor extends LitElement {
           <mwc-list-item value="auto">auto</mwc-list-item>
           <mwc-list-item value="cs">Čeština</mwc-list-item>
           <mwc-list-item value="en">English</mwc-list-item>
+          <mwc-list-item value="de">Deutsch</mwc-list-item>
         </ha-select>
 
         <ha-select .value=${c.unit||'auto'} label="Jednotky zobrazení" @selected=${(e)=>this._update('unit', e.target.value)} @closed=${(e)=>e.stopPropagation()}>
