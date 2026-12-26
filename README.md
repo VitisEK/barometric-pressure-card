@@ -92,7 +92,7 @@ season_mode: auto
 | `name` | string | — | Card title (falls back to entity friendly name). |
 | `unit` | string | `auto` | Display unit: `auto`, `hPa`, `kPa`, `mmHg`, `inHg`. |
 | `decimals` | number | `1` | Decimal places for the displayed value. |
-| `lang` | string | `auto` | `auto`, `cs`, `en`. |
+| `lang` | string | `auto` | `auto`, `cs`, `en`, `de`. |
 | `show_trend` | boolean | `true` | Show trend chip. |
 | `trend_threshold_hpa` | number | `0.4` | Threshold used for derived trend when no trend attribute is present. |
 
